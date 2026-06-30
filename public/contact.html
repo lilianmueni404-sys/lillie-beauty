@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Now - Lillie Beauty Nyali, Mombasa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Poppins',sans-serif; background:#fef9f9; color:#333; }
+    .container { max-width:1200px; margin:0 auto; padding:0 20px; }
+    .navbar { background:white; position:fixed; width:100%; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.05); }
+    .navbar .container { display:flex; justify-content:space-between; align-items:center; padding:1rem 20px; }
+    .logo h1 { font-family:'Playfair Display',serif; font-size:1.8rem; color:#5d2e2e; }
+    .logo-tag { font-size:0.75rem; display:block; color:#b57c7c; }
+    .nav-links { display:flex; list-style:none; gap:2rem; }
+    .nav-links a { text-decoration:none; color:#5d2e2e; font-weight:500; padding:0.5rem 0; transition:color 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color:#e8a0a0; }
+    .hamburger { display:none; flex-direction:column; cursor:pointer; z-index:1100; }
+    .hamburger span { width:25px; height:3px; background:#5d2e2e; margin:3px 0; }
+    .page-header { background:linear-gradient(135deg,#f8e8e8,#fef5f5); padding:8rem 0 3rem; text-align:center; }
+    .page-header h1 { font-size:3rem; font-family:'Playfair Display',serif; color:#5d2e2e; margin-bottom:0.5rem; }
+    .page-header p { color:#888; font-size:1rem; }
+    .contact-section { padding:4rem 0; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:3rem; align-items:start; }
+    .info-panel { display:flex; flex-direction:column; gap:1.5rem; }
+    .info-card { background:white; border-radius:16px; padding:1.5rem; box-shadow:0 4px 12px rgba(0,0,0,0.06); }
+    .info-card h3 { font-family:'Playfair Display',serif; color:#5d2e2e; font-size:1.3rem; margin-bottom:1rem; }
+    .info-item { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1rem; }
+    .info-item:last-child { margin-bottom:0; }
+    .info-item i { color:#e8a0a0; font-size:1.1rem; margin-top:3px; width:18px; flex-shrink:0; }
+    .info-item p { color:#555; font-size:0.95rem; line-height:1.6; }
+    .info-item a { color:#5d2e2e; text-decoration:none; font-weight:500; }
+    .info-item a:hover { color:#e8a0a0; }
+    .hours-row { display:flex; justify-content:space-between; padding:0.4rem 0; border-bottom:1px solid #fef0f0; font-size:0.9rem; color:#555; }
+    .hours-row:last-child { border-bottom:none; }
+    .hours-row span:first-child { font-weight:500; color:#5d2e2e; }
+    .social-row { display:flex; gap:0.75rem; margin-top:0.5rem; }
+    .social-row a { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; background:#fef0f0; border-radius:50%; color:#5d2e2e; text-decoration:none; transition:all 0.3s; font-size:1rem; }
+    .social-row a:hover { background:#e8a0a0; color:white; }
+    .booking-card { background:white; border-radius:20px; padding:2.5rem; box-shadow:0 4px 16px rgba(0,0,0,0.08); }
+    .booking-card h2 { font-family:'Playfair Display',serif; color:#5d2e2e; font-size:2rem; margin-bottom:0.5rem; }
+    .booking-card .subtitle { color:#888; font-size:0.9rem; margin-bottom:2rem; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .form-group { margin-bottom:1.2rem; }
+    .form-group label { display:block; font-weight:500; color:#5d2e2e; font-size:0.88rem; margin-bottom:0.4rem; }
+    .form-group input, .form-group select, .form-group textarea { width:100%; padding:11px 14px; border:1.5px solid #e8d5d5; border-radius:10px; font-family:'Poppins',sans-serif; font-size:0.9rem; color:#333; outline:none; transition:border 0.3s,box-shadow 0.3s; background:#fefafa; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:#e8a0a0; background:white; }
+    .form-group textarea { resize:vertical; min-height:100px; }
+    .field-taken { border-color:#e74c3c !important; background:#fff5f5 !important; box-shadow:0 0 0 3px rgba(231,76,60,0.15) !important; }
+    .btn { display:inline-block; padding:13px 32px; border-radius:50px; font-weight:600; font-size:1rem; font-family:'Poppins',sans-serif; cursor:pointer; transition:all 0.3s; border:none; text-decoration:none; }
+    .btn-primary { background:#e8a0a0; color:white; width:100%; text-align:center; }
+    .btn-primary:hover { background:#d48a8a; transform:translateY(-2px); }
+    .btn-primary:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
+    .form-message { margin-top:1rem; padding:0.85rem 1rem; border-radius:10px; font-size:0.9rem; display:none; }
+    .form-message.success { background:#d4edda; color:#155724; display:block; }
+    .form-message.error { background:#f8d7da; color:#721c24; display:block; }
+    .slot-taken-box { display:none; margin-top:1rem; background:#fff3cd; border:1.5px solid #ffc107; border-radius:12px; padding:1.1rem 1.25rem; }
+    .slot-taken-box.visible { display:block; }
+    .slot-taken-title { font-weight:700; color:#856404; font-size:0.95rem; margin-bottom:0.35rem; display:flex; align-items:center; gap:0.5rem; }
+    .slot-taken-box p { font-size:0.88rem; color:#7d6608; margin-bottom:0.85rem; }
+    .btn-book-again { display:inline-flex; align-items:center; gap:0.45rem; background:#5d2e2e; color:white; border:none; padding:10px 22px; border-radius:50px; font-family:'Poppins',sans-serif; font-size:0.88rem; font-weight:600; cursor:pointer; transition:all 0.3s; }
+    .btn-book-again:hover { background:#e8a0a0; transform:translateY(-1px); }
+
+    /* ── MPESA SECTION ── */
+    .mpesa-section { margin-top:1.5rem; border:2px solid #00a651; border-radius:16px; overflow:hidden; }
+    .mpesa-header { background:linear-gradient(135deg,#006600,#00a651); color:white; padding:1rem 1.5rem; display:flex; align-items:center; gap:0.75rem; }
+    .mpesa-header h3 { font-size:1rem; font-weight:600; }
+    .mpesa-header p { font-size:0.8rem; opacity:0.9; }
+    .mpesa-body { padding:1.25rem 1.5rem; background:#f9fff9; }
+    .mpesa-price-display { background:white; border:2px solid #00a651; border-radius:12px; padding:1rem 1.25rem; margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center; }
+    .mpesa-price-display .price-label { font-size:0.85rem; color:#555; }
+    .mpesa-price-display .price-amount { font-size:1.5rem; font-weight:700; color:#006600; font-family:'Playfair Display',serif; }
+    .mpesa-price-display .price-service { font-size:0.78rem; color:#888; margin-top:2px; }
+    .mpesa-phone-row { display:flex; gap:1rem; align-items:flex-end; margin-bottom:0.75rem; }
+    .mpesa-phone-row .form-group { margin-bottom:0; flex:1; }
+    .btn-mpesa { background:linear-gradient(135deg,#006600,#00a651); color:white; border:none; padding:11px 24px; border-radius:50px; font-family:'Poppins',sans-serif; font-size:0.92rem; font-weight:600; cursor:pointer; transition:all 0.3s; display:flex; align-items:center; gap:0.5rem; white-space:nowrap; }
+    .btn-mpesa:hover { background:linear-gradient(135deg,#004d00,#007a3d); transform:translateY(-2px); }
+    .btn-mpesa:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
+    .mpesa-note { font-size:0.78rem; color:#555; }
+    .mpesa-status { display:none; margin-top:1rem; padding:1rem 1.25rem; border-radius:10px; font-size:0.88rem; }
+    .mpesa-status.waiting { background:#fff3cd; color:#856404; border:1px solid #ffc107; display:block; }
+    .mpesa-status.success { background:#d4edda; color:#155724; border:1px solid #c3e6cb; display:block; }
+    .mpesa-status.failed  { background:#f8d7da; color:#721c24; border:1px solid #f5c6cb; display:block; }
+
+    .whatsapp-cta { background:linear-gradient(135deg,#25d366,#128c7e); color:white; border-radius:16px; padding:1.5rem; text-align:center; margin-top:1.5rem; }
+    .whatsapp-cta p { font-size:0.9rem; opacity:0.9; margin-bottom:1rem; }
+    .whatsapp-cta a { display:inline-flex; align-items:center; gap:0.5rem; background:white; color:#128c7e; padding:10px 22px; border-radius:50px; font-weight:600; text-decoration:none; font-size:0.95rem; transition:all 0.3s; }
+    .whatsapp-cta a:hover { background:#f0fff0; transform:translateY(-2px); }
+    .footer { background:#2d1a1a; color:#d4b5b5; padding:3rem 0 1rem; margin-top:2rem; }
+    .footer-content { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2rem; margin-bottom:2rem; }
+    .footer-section h3, .footer-section h4 { color:white; margin-bottom:1rem; }
+    .footer-section ul { list-style:none; }
+    .footer-section ul li { margin-bottom:0.4rem; }
+    .footer-section a { color:#d4b5b5; text-decoration:none; }
+    .footer-section p { margin-bottom:0.5rem; }
+    .social-links { display:flex; gap:1rem; margin-top:1rem; }
+    .social-links a { background:rgba(255,255,255,0.1); width:35px; height:35px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:#d4b5b5; text-decoration:none; }
+    .social-links a:hover { background:#e8a0a0; color:white; }
+    .footer-bottom { text-align:center; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.1); }
+    @media (max-width:768px) {
+      .nav-links { position:fixed; top:70px; left:-100%; width:100%; height:calc(100vh - 70px); background:white; flex-direction:column; align-items:center; justify-content:center; transition:left 0.3s ease; gap:0; padding:2rem 0; }
+      .nav-links li { width:100%; text-align:center; }
+      .nav-links a { display:block; padding:1rem 2rem; font-size:1.1rem; border-bottom:1px solid #fef0f0; }
+      .nav-links.active { left:0; }
+      .hamburger { display:flex; }
+      .page-header h1 { font-size:2rem; }
+      .contact-grid { grid-template-columns:1fr; }
+      .form-row { grid-template-columns:1fr; }
+      .booking-card { padding:1.5rem; }
+      .mpesa-phone-row { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+     <a href="index.html" class="logo" style="text-decoration:none;">
+  <h1>Lillie Beauty</h1>
+  <span class="logo-tag">Nail & Makeup Studio - Nyali, Mombasa</span>
+</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="contact.html" class="active">Book Now</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Book an Appointment</h1>
+      <p>We'd love to have you — fill in the form and we'll confirm your slot</p>
+    </div>
+  </section>
+
+  <div class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <div class="info-panel">
+          <div class="info-card">
+            <h3><i class="fas fa-map-marker-alt"></i> Find Us</h3>
+            <div class="info-item">
+              <i class="fas fa-location-dot"></i>
+              <p>Nyali, Mombasa, Kenya<br>Easily accessible from Nyali Bridge</p>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-phone"></i>
+              <p><a href="tel:0712415814">0712 415 814</a></p>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-envelope"></i>
+              <p><a href="mailto:lilianmueni404@gmail.com">lilianmueni404@gmail.com</a></p>
+            </div>
+            <div class="social-row">
+              <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+              <a href="#" title="Pinterest"><i class="fab fa-pinterest"></i></a>
+            </div>
+          </div>
+          <div class="info-card">
+            <h3><i class="fas fa-clock"></i> Opening Hours</h3>
+            <div class="hours-row"><span>Monday – Friday</span><span>9:00am – 8:00pm</span></div>
+            <div class="hours-row"><span>Saturday</span><span>10:00am – 6:00pm</span></div>
+            <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+          </div>
+          <div class="whatsapp-cta">
+            <p>Prefer to book instantly? Chat with us on WhatsApp!</p>
+            <a href="https://wa.me/254712415814?text=Hi%20Lillie%20Beauty!%20I%27d%20like%20to%20book%20an%20appointment." target="_blank">
+              <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <h2>Request a Booking</h2>
+          <p class="subtitle">We'll confirm your appointment within 24 hours.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name </label>
+              <input type="text" id="firstName" placeholder=>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name </label>
+              <input type="text" id="lastName" placeholder=>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number </label>
+              <input type="tel" id="phone" placeholder=>
+            </div>
+            <div class="form-group">
+              <label for="email">Email </label>
+              <input type="email" id="email" placeholder=>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="service">Service </label>
+            <select id="service">
+              <option value=""></option>
+              <optgroup label="Nail Shapes">
+                <option value="Almond Shape Nails">Almond Shape Nails — KSh 3,500</option>
+                <option value="Square Shape Nails">Square Shape Nails — KSh 2,000</option>
+                <option value="Coffin / Ballerina Nails">Coffin / Ballerina Nails — KSh 1,500</option>
+                <option value="Stiletto Nails">Stiletto Nails — KSh 2,500</option>
+                <option value="Oval Shape Nails">Oval Shape Nails — KSh 2,800</option>
+              </optgroup>
+              <optgroup label="Nail Artistry">
+                <option value="Editorial Minimalist">Editorial Minimalist — KSh 1,500</option>
+                <option value="Custom Bridal Nail Art">Custom Bridal Nail Art — KSh 3,000</option>
+                <option value="High-Fashion Abstract">High-Fashion Abstract — KSh 2,500</option>
+                <option value="Classic Deep Plum Polish">Classic Deep Plum Polish — KSh 1,800</option>
+                <option value="Detailed Artistry Mix">Detailed Artistry Mix — KSh 2,500</option>
+                <option value="Full Gold Foil Stiletto">Full Gold Foil Stiletto — KSh 2,500</option>
+              </optgroup>
+              <optgroup label="Makeup">
+                <option value="Bridal Makeup">Bridal Makeup — KSh 5,500</option>
+                <option value="Event / Party Makeup">Event / Party Makeup — KSh 3,500</option>
+                <option value="Everyday Glam">Everyday Glam — KSh 3,000</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">Preferred Date *</label>
+              <input type="date" id="date">
+            </div>
+            <div class="form-group">
+              <label for="time">Preferred Time *</label>
+              <select id="time">
+                <option value=""></option>
+                <option>9:00 AM</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>12:00 PM</option>
+                <option>1:00 PM</option>
+                <option>2:00 PM</option>
+                <option>3:00 PM</option>
+                <option>4:00 PM</option>
+                <option>5:00 PM</option>
+                <option>6:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Additional Notes</label>
+            <textarea id="notes" placeholder=></textarea>
+          </div>
+
+          <button class="btn btn-primary" id="submitBtn">Request Appointment</button>
+
+          <!-- SLOT TAKEN -->
+          <div class="slot-taken-box" id="slotTakenBox">
+            <div class="slot-taken-title">
+              <i class="fas fa-calendar-xmark"></i> That time slot is already booked
+            </div>
+            <p id="slotTakenMsg">Someone has already requested that date and time. Please pick a different slot.</p>
+            <button class="btn-book-again" id="bookAgainBtn">
+              <i class="fas fa-rotate-right"></i> Choose Another Time
+            </button>
+          </div>
+
+          <!-- MPESA SECTION -->
+          <div class="mpesa-section" id="mpesaSection" style="display:none;">
+            <div class="mpesa-header">
+              <i class="fas fa-mobile-alt" style="font-size:1.5rem;"></i>
+              <div>
+                <h3>Complete Payment via M-Pesa</h3>
+                <p>Enter your phone number and tap Pay Now</p>
+              </div>
+            </div>
+            <div class="mpesa-body">
+              <!-- Price display -->
+              <div class="mpesa-price-display">
+                <div>
+                  <div class="price-label">Amount to Pay</div>
+                  <div class="price-service" id="mpesaServiceName"></div>
+                </div>
+                <div class="price-amount" id="mpesaPriceDisplay">KSh 0</div>
+              </div>
+              <!-- Phone input + Pay button -->
+              <div class="mpesa-phone-row">
+                <div class="form-group">
+                  <label for="mpesaPhone">M-Pesa Phone Number *</label>
+                  <input type="tel" id="mpesaPhone" placeholder=>
+                </div>
+                <button class="btn-mpesa" id="mpesaBtn">
+                  <i class="fas fa-paper-plane"></i> Pay Now
+                </button>
+              </div>
+              <p class="mpesa-note">
+                <i class="fas fa-info-circle"></i>
+                You will receive an STK push on your phone. Enter your M-Pesa PIN to complete payment.
+              </p>
+              <div class="mpesa-status" id="mpesaStatus"></div>
+            </div>
+          </div>
+
+          <div id="formMessage" class="form-message"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Lillie Beauty</h3>
+          <p>Creating beauty experiences that inspire confidence and joy.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Nyali, Mombasa</p>
+          <p><i class="fas fa-phone"></i> 0712 415 814</p>
+          <p><i class="fas fa-envelope"></i> lilianmueni404@gmail.com</p>
+        </div>
+        <div class="footer-section">
+          <h4>Hours</h4>
+          <p>Mon–Fri: 9am – 8pm</p>
+          <p>Sat: 10am – 6pm</p>
+          <p>Sun: Closed</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Lillie Beauty. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // ── SERVICE PRICES ──
+  const servicePrices = {
+    'Almond Shape Nails':      3500,
+    'Square Shape Nails':      2000,
+    'Coffin / Ballerina Nails':1500,
+    'Stiletto Nails':          2500,
+    'Oval Shape Nails':        2800,
+    'Editorial Minimalist':    1500,
+    'Custom Bridal Nail Art':  3000,
+    'High-Fashion Abstract':   2500,
+    'Classic Deep Plum Polish':1800,
+    'Detailed Artistry Mix':   2500,
+    'Full Gold Foil Stiletto': 2500,
+    'Bridal Makeup':           5500,
+    'Event / Party Makeup':    3500,
+    'Everyday Glam':           3000,
+  };
+
+  // ── NAV ──
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+  document.querySelectorAll('.nav-links a').forEach(l =>
+    l.addEventListener('click', () => navLinks.classList.remove('active')));
+
+  // ── MIN DATE ──
+  document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+  // ── SLOT TAKEN HELPERS ──
+  function showSlotTaken(msg) {
+    const box = document.getElementById('slotTakenBox');
+    document.getElementById('slotTakenMsg').textContent = msg ||
+      'Someone has already requested that date and time. Please pick a different slot.';
+    box.classList.add('visible');
+    document.getElementById('date').classList.add('field-taken');
+    document.getElementById('time').classList.add('field-taken');
+    box.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  }
+  function hideSlotTaken() {
+    document.getElementById('slotTakenBox').classList.remove('visible');
+    document.getElementById('date').classList.remove('field-taken');
+    document.getElementById('time').classList.remove('field-taken');
+  }
+  document.getElementById('bookAgainBtn').addEventListener('click', () => {
+    document.getElementById('date').value = '';
+    document.getElementById('time').value = '';
+    hideSlotTaken();
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = false;
+    btn.textContent = 'Request Appointment';
+    document.getElementById('date').focus();
+  });
+  ['date','time'].forEach(id =>
+    document.getElementById(id).addEventListener('change', hideSlotTaken));
+
+  // ── FORM SUBMIT ──
+  document.getElementById('submitBtn').addEventListener('click', async () => {
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName  = document.getElementById('lastName').value.trim();
+    const phone     = document.getElementById('phone').value.trim();
+    const email     = document.getElementById('email').value.trim();
+    const service   = document.getElementById('service').value;
+    const date      = document.getElementById('date').value;
+    const time      = document.getElementById('time').value;
+    const notes     = document.getElementById('notes').value.trim();
+    const msgEl     = document.getElementById('formMessage');
+    const btn       = document.getElementById('submitBtn');
+
+    hideSlotTaken();
+    msgEl.className = 'form-message';
+
+    if (!firstName || !lastName || !phone || !service || !date || !time) {
+      msgEl.textContent = 'Please fill in all required fields marked with *.';
+      msgEl.className = 'form-message error';
+      setTimeout(() => { msgEl.className = 'form-message'; }, 5000);
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name:    `${firstName} ${lastName}`,
+          email:   email || 'Not provided',
+          phone, service,
+          date:    `${date} at ${time}`,
+          message: notes || 'No additional notes',
+        }),
+      });
+
+      const data = await res.json();
+
+      if (res.status === 409 && data.error === 'slot_taken') {
+        showSlotTaken(data.message);
+        btn.disabled = false;
+        btn.textContent = 'Request Appointment';
+        return;
+      }
+
+      if (res.ok) {
+        msgEl.innerHTML = `
+          <strong>🎉 Booking request received!</strong><br>
+          Thank you, ${firstName}! We'll confirm your appointment for
+          <strong>${date}</strong> at <strong>${time}</strong> via phone or WhatsApp shortly.
+        `;
+        msgEl.className = 'form-message success';
+        btn.textContent = 'Request Sent ✓';
+
+        // Show Mpesa section with fixed price
+        const price = servicePrices[service];
+        if (price) {
+          document.getElementById('mpesaServiceName').textContent = service;
+          document.getElementById('mpesaPriceDisplay').textContent = `KSh ${price.toLocaleString()}`;
+          document.getElementById('mpesaPhone').value = phone;
+          document.getElementById('mpesaSection').style.display = 'block';
+          document.getElementById('mpesaSection').scrollIntoView({ behavior:'smooth', block:'nearest' });
+          window._mpesaAmount  = price;
+          window._bookingName  = `${firstName} ${lastName}`;
+          window._bookingService = service;
+        }
+
+      } else {
+        throw new Error(data.error || 'Submission failed');
+      }
+    } catch (err) {
+      if (err.message !== 'slot_taken') {
+        msgEl.textContent = 'Something went wrong. Please try WhatsApp or call us directly.';
+        msgEl.className = 'form-message error';
+      }
+      btn.disabled = false;
+      btn.textContent = 'Request Appointment';
+    }
+  });
+
+  // ── MPESA PAYMENT ──
+  document.getElementById('mpesaBtn').addEventListener('click', async () => {
+    const phone    = document.getElementById('mpesaPhone').value.trim();
+    const amount   = window._mpesaAmount;
+    const statusEl = document.getElementById('mpesaStatus');
+    const btn      = document.getElementById('mpesaBtn');
+
+    if (!phone) {
+      statusEl.textContent = 'Please enter your M-Pesa phone number.';
+      statusEl.className = 'mpesa-status failed';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    statusEl.className = 'mpesa-status waiting';
+    statusEl.innerHTML = '⏳ Sending STK Push to your phone...';
+
+    try {
+      const res = await fetch('/api/mpesa/stkpush', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          phone, amount,
+          name:    window._bookingName    || 'Customer',
+          service: window._bookingService || 'Appointment',
+        }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        statusEl.className = 'mpesa-status waiting';
+        statusEl.innerHTML = `
+          📱 <strong>Check your phone!</strong> Enter your M-Pesa PIN to pay
+          <strong>KSh ${amount.toLocaleString()}</strong> for ${window._bookingService}.
+          <br><small>This may take a few seconds...</small>
+        `;
+
+        // Poll for payment status every 5 seconds
+        const checkoutId = data.checkoutRequestId;
+        let attempts = 0;
+        const poll = setInterval(async () => {
+          attempts++;
+          try {
+            const sr = await fetch(`/api/mpesa/status/${checkoutId}`);
+            const sd = await sr.json();
+            if (sd.status === 'success') {
+              clearInterval(poll);
+              statusEl.className = 'mpesa-status success';
+              statusEl.innerHTML = `✅ <strong>Payment successful!</strong> Receipt: <strong>${sd.receipt || 'N/A'}</strong>. Your booking is confirmed! 💅`;
+              btn.innerHTML = '<i class="fas fa-check"></i> Paid ✓';
+            } else if (sd.status === 'failed') {
+              clearInterval(poll);
+              statusEl.className = 'mpesa-status failed';
+              statusEl.innerHTML = '❌ Payment failed or cancelled. Please try again.';
+              btn.disabled = false;
+              btn.innerHTML = '<i class="fas fa-paper-plane"></i> Pay Now';
+            } else if (attempts >= 12) {
+              clearInterval(poll);
+              statusEl.innerHTML = '⏳ Payment still processing. Check your M-Pesa messages.';
+              btn.disabled = false;
+              btn.innerHTML = '<i class="fas fa-paper-plane"></i> Pay Now';
+            }
+          } catch { /* keep polling */ }
+        }, 5000);
+
+      } else {
+        throw new Error(data.error || 'Payment failed');
+      }
+    } catch (err) {
+      statusEl.className = 'mpesa-status failed';
+      statusEl.textContent = '❌ ' + (err.message || 'Payment failed. Please try again.');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Pay Now';
+    }
+  });
+</script>
+</body>
+</html>

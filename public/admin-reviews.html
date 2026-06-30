@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin – Reviews | Lillie Beauty</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Poppins',sans-serif; background:#f5f0f0; color:#333; min-height:100vh; }
+
+    /* ── LOGIN SCREEN ── */
+    .login-screen { display:flex; align-items:center; justify-content:center; min-height:100vh; background:linear-gradient(135deg,#5d2e2e,#8b5a5a); }
+    .login-box { background:white; border-radius:20px; padding:2.5rem; width:100%; max-width:380px; box-shadow:0 20px 60px rgba(0,0,0,0.2); text-align:center; }
+    .login-box h1 { font-family:'Playfair Display',serif; color:#5d2e2e; font-size:1.8rem; margin-bottom:0.25rem; }
+    .login-box p { color:#888; font-size:0.85rem; margin-bottom:2rem; }
+    .login-box input { width:100%; padding:12px 14px; border:1.5px solid #e8d5d5; border-radius:10px; font-family:'Poppins',sans-serif; font-size:0.9rem; margin-bottom:1rem; outline:none; transition:border 0.3s; }
+    .login-box input:focus { border-color:#e8a0a0; }
+    .login-btn { width:100%; padding:12px; border-radius:50px; background:#e8a0a0; color:white; border:none; font-weight:600; font-size:1rem; cursor:pointer; font-family:'Poppins',sans-serif; transition:all 0.3s; }
+    .login-btn:hover { background:#d48a8a; }
+    .login-error { color:#c0392b; font-size:0.85rem; margin-top:0.75rem; display:none; }
+
+    /* ── ADMIN LAYOUT ── */
+    .admin-layout { display:none; min-height:100vh; }
+    .admin-layout.visible { display:block; }
+    .admin-header { background:linear-gradient(135deg,#5d2e2e,#8b5a5a); color:white; padding:1.2rem 2rem; display:flex; justify-content:space-between; align-items:center; }
+    .admin-header h1 { font-family:'Playfair Display',serif; font-size:1.5rem; }
+    .admin-header span { font-size:0.85rem; opacity:0.8; }
+    .logout-btn { background:rgba(255,255,255,0.15); color:white; border:1px solid rgba(255,255,255,0.3); padding:7px 16px; border-radius:20px; cursor:pointer; font-family:'Poppins',sans-serif; font-size:0.85rem; transition:all 0.3s; }
+    .logout-btn:hover { background:rgba(255,255,255,0.25); }
+
+    /* ── STATS BAR ── */
+    .stats-bar { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem; padding:1.5rem 2rem; background:white; border-bottom:1px solid #f0e0e0; }
+    .stat { text-align:center; }
+    .stat-number { font-size:2rem; font-weight:700; color:#5d2e2e; font-family:'Playfair Display',serif; }
+    .stat-label { font-size:0.8rem; color:#888; }
+
+    /* ── CONTROLS ── */
+    .controls { padding:1.5rem 2rem; display:flex; gap:1rem; flex-wrap:wrap; align-items:center; background:white; border-bottom:1px solid #f0e0e0; }
+    .filter-btn { padding:7px 18px; border-radius:20px; border:1.5px solid #e8d5d5; background:white; color:#5d2e2e; font-family:'Poppins',sans-serif; font-size:0.85rem; cursor:pointer; transition:all 0.3s; }
+    .filter-btn.active, .filter-btn:hover { background:#e8a0a0; color:white; border-color:#e8a0a0; }
+    .search-box { margin-left:auto; position:relative; }
+    .search-box input { padding:8px 14px 8px 36px; border:1.5px solid #e8d5d5; border-radius:20px; font-family:'Poppins',sans-serif; font-size:0.85rem; outline:none; width:220px; transition:border 0.3s; }
+    .search-box input:focus { border-color:#e8a0a0; }
+    .search-box i { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#b57c7c; font-size:0.85rem; }
+
+    /* ── REVIEWS TABLE ── */
+    .reviews-area { padding:2rem; }
+    .reviews-area h2 { font-family:'Playfair Display',serif; color:#5d2e2e; margin-bottom:1.5rem; font-size:1.4rem; }
+    .no-reviews-msg { text-align:center; color:#aaa; padding:3rem; background:white; border-radius:16px; }
+
+    .review-item { background:white; border-radius:16px; padding:1.5rem; margin-bottom:1rem; box-shadow:0 2px 8px rgba(0,0,0,0.05); display:grid; grid-template-columns:1fr auto; gap:1rem; align-items:start; border-left:4px solid #e8a0a0; transition:transform 0.2s; }
+    .review-item:hover { transform:translateX(4px); }
+    .review-item.pending { border-left-color:#f39c12; }
+    .review-item.rejected { border-left-color:#e74c3c; opacity:0.7; }
+
+    .review-meta { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.5rem; }
+    .review-name { font-weight:700; color:#5d2e2e; font-size:1rem; }
+    .review-service { background:#fef0f0; color:#b57c7c; font-size:0.75rem; padding:3px 10px; border-radius:12px; }
+    .review-date { font-size:0.75rem; color:#bbb; margin-left:auto; }
+    .stars { color:#ffc107; font-size:0.95rem; margin-bottom:0.5rem; }
+    .review-comment { color:#555; font-style:italic; font-size:0.9rem; line-height:1.6; }
+    .status-badge { display:inline-block; padding:3px 10px; border-radius:12px; font-size:0.75rem; font-weight:600; }
+    .status-badge.approved { background:#d4edda; color:#155724; }
+    .status-badge.pending { background:#fff3cd; color:#856404; }
+    .status-badge.rejected { background:#f8d7da; color:#721c24; }
+
+    .review-actions { display:flex; flex-direction:column; gap:0.5rem; align-items:flex-end; }
+    .action-btn { padding:6px 14px; border-radius:20px; border:none; font-family:'Poppins',sans-serif; font-size:0.8rem; font-weight:600; cursor:pointer; transition:all 0.3s; }
+    .approve-btn { background:#d4edda; color:#155724; }
+    .approve-btn:hover { background:#28a745; color:white; }
+    .reject-btn { background:#f8d7da; color:#721c24; }
+    .reject-btn:hover { background:#dc3545; color:white; }
+    .delete-btn { background:#f0f0f0; color:#666; }
+    .delete-btn:hover { background:#dc3545; color:white; }
+
+    /* ── EMPTY STATE ── */
+    .empty-state { text-align:center; padding:4rem 2rem; color:#aaa; }
+    .empty-state i { font-size:3rem; margin-bottom:1rem; display:block; color:#e8d5d5; }
+
+    @media (max-width:600px) {
+      .admin-header { flex-direction:column; gap:0.75rem; text-align:center; }
+      .controls { flex-direction:column; }
+      .search-box { margin-left:0; width:100%; }
+      .search-box input { width:100%; }
+      .review-item { grid-template-columns:1fr; }
+      .review-actions { flex-direction:row; flex-wrap:wrap; }
+      .reviews-area { padding:1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── LOGIN SCREEN ── -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-box">
+      <h1>Lillie Beauty</h1>
+      <p>Admin – Reviews Dashboard</p>
+      <input type="text" id="adminUser" placeholder="Username" autocomplete="off">
+      <input type="password" id="adminPass" placeholder="Password">
+      <button class="login-btn" id="loginBtn">Log In</button>
+      <p class="login-error" id="loginError">Incorrect username or password.</p>
+    </div>
+  </div>
+
+  <!-- ── ADMIN DASHBOARD ── -->
+  <div class="admin-layout" id="adminLayout">
+
+    <div class="admin-header">
+      <div>
+        <h1>⚙️ Reviews Dashboard</h1>
+        <span>Lillie Beauty – Nyali, Mombasa</span>
+      </div>
+      <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-bar" id="statsBar">
+      <div class="stat"><div class="stat-number" id="statTotal">0</div><div class="stat-label">Total Reviews</div></div>
+      <div class="stat"><div class="stat-number" id="statApproved">0</div><div class="stat-label">Approved</div></div>
+      <div class="stat"><div class="stat-number" id="statPending">0</div><div class="stat-label">Pending</div></div>
+      <div class="stat"><div class="stat-number" id="statAvg">–</div><div class="stat-label">Avg Rating</div></div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="pending">Pending</button>
+      <button class="filter-btn" data-filter="approved">Approved</button>
+      <button class="filter-btn" data-filter="rejected">Rejected</button>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search by name or service...">
+      </div>
+    </div>
+
+    <!-- REVIEWS LIST -->
+    <div class="reviews-area">
+      <h2 id="reviewsHeading">All Reviews</h2>
+      <div id="reviewsList"></div>
+    </div>
+
+  </div>
+
+  <script>
+    // ── ADMIN CREDENTIALS (change these!) ──
+    const ADMIN_USER = 'lillie';
+    const ADMIN_PASS = 'beauty2025';
+
+    // ── DEFAULT SEED REVIEWS ──
+    const seedReviews = [
+      { id: 's1', name: 'Sarah Johnson', service: 'Bridal Makeup', rating: 5, comment: 'Lillie Beauty transformed my look for my wedding day! Outstanding professionalism.', date: 'May 2025', status: 'approved' },
+      { id: 's2', name: 'Fatuma A.', service: 'Coffin / Ballerina Nails', rating: 5, comment: 'Absolutely obsessed with my nails! The coffin shape was exactly what I wanted.', date: 'April 2025', status: 'approved' },
+      { id: 's3', name: 'Mercy W.', service: 'Gold Foil Nail Art', rating: 5, comment: 'The gold foil set was breathtaking. So many compliments!', date: 'March 2025', status: 'approved' },
+    ];
+
+    let currentFilter = 'all';
+    let searchTerm = '';
+
+    // ── HELPERS ──
+    function getReviews() {
+      const stored = JSON.parse(localStorage.getItem('lillieReviews') || '[]');
+      // Mark stored reviews as pending if no status
+      return stored.map(r => ({ ...r, id: r.id || Date.now() + Math.random(), status: r.status || 'pending' }));
+    }
+
+    function saveReviews(reviews) {
+      localStorage.setItem('lillieReviews', JSON.stringify(reviews));
+    }
+
+    function allReviews() {
+      return [...seedReviews, ...getReviews()];
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    // ── STATS ──
+    function updateStats() {
+      const reviews = allReviews();
+      const approved = reviews.filter(r => r.status === 'approved').length;
+      const pending  = reviews.filter(r => r.status === 'pending').length;
+      const avg = reviews.length ? (reviews.reduce((s,r) => s + Number(r.rating), 0) / reviews.length).toFixed(1) : '–';
+      document.getElementById('statTotal').textContent    = reviews.length;
+      document.getElementById('statApproved').textContent = approved;
+      document.getElementById('statPending').textContent  = pending;
+      document.getElementById('statAvg').textContent      = avg + (avg !== '–' ? ' ★' : '');
+    }
+
+    // ── RENDER REVIEWS ──
+    function renderReviews() {
+      const list = document.getElementById('reviewsList');
+      let reviews = allReviews();
+
+      // Filter
+      if (currentFilter !== 'all') reviews = reviews.filter(r => r.status === currentFilter);
+
+      // Search
+      if (searchTerm) {
+        const q = searchTerm.toLowerCase();
+        reviews = reviews.filter(r =>
+          (r.name || '').toLowerCase().includes(q) ||
+          (r.service || '').toLowerCase().includes(q) ||
+          (r.comment || '').toLowerCase().includes(q)
+        );
+      }
+
+      // Heading
+      const labels = { all: 'All Reviews', pending: 'Pending Reviews', approved: 'Approved Reviews', rejected: 'Rejected Reviews' };
+      document.getElementById('reviewsHeading').textContent = `${labels[currentFilter]} (${reviews.length})`;
+
+      if (reviews.length === 0) {
+        list.innerHTML = `<div class="empty-state"><i class="fas fa-star"></i><p>No reviews found.</p></div>`;
+        return;
+      }
+
+      // Newest first, seed always at bottom
+      const userReviews = reviews.filter(r => !String(r.id).startsWith('s'));
+      const seedShown   = reviews.filter(r => String(r.id).startsWith('s'));
+      const ordered = [...userReviews.reverse(), ...seedShown];
+
+      list.innerHTML = ordered.map(r => `
+        <div class="review-item ${r.status}" id="item-${r.id}">
+          <div>
+            <div class="review-meta">
+              <span class="review-name">${escapeHtml(r.name)}</span>
+              <span class="review-service">${escapeHtml(r.service || 'General')}</span>
+              <span class="status-badge ${r.status}">${r.status.charAt(0).toUpperCase() + r.status.slice(1)}</span>
+              <span class="review-date">${escapeHtml(r.date || '')}</span>
+            </div>
+            <div class="stars">${'★'.repeat(Number(r.rating))}${'☆'.repeat(5 - Number(r.rating))}</div>
+            <div class="review-comment">"${escapeHtml(r.comment)}"</div>
+          </div>
+          <div class="review-actions">
+            ${r.status !== 'approved' ? `<button class="action-btn approve-btn" onclick="changeStatus('${r.id}','approved')"><i class="fas fa-check"></i> Approve</button>` : ''}
+            ${r.status !== 'rejected' ? `<button class="action-btn reject-btn" onclick="changeStatus('${r.id}','rejected')"><i class="fas fa-times"></i> Reject</button>` : ''}
+            ${!String(r.id).startsWith('s') ? `<button class="action-btn delete-btn" onclick="deleteReview('${r.id}')"><i class="fas fa-trash"></i> Delete</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      updateStats();
+    }
+
+    // ── CHANGE STATUS ──
+    function changeStatus(id, status) {
+      const reviews = getReviews();
+      const idx = reviews.findIndex(r => String(r.id) === String(id));
+      if (idx !== -1) {
+        reviews[idx].status = status;
+        // Also update seed if applicable
+      } else {
+        // it's a seed review — update in seedReviews array
+        const si = seedReviews.findIndex(r => String(r.id) === String(id));
+        if (si !== -1) seedReviews[si].status = status;
+      }
+      saveReviews(reviews);
+      renderReviews();
+    }
+
+    // ── DELETE ──
+    function deleteReview(id) {
+      if (!confirm('Delete this review permanently?')) return;
+      const reviews = getReviews().filter(r => String(r.id) !== String(id));
+      saveReviews(reviews);
+      renderReviews();
+    }
+
+    // ── FILTER BUTTONS ──
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderReviews();
+      });
+    });
+
+    // ── SEARCH ──
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchTerm = e.target.value.trim();
+      renderReviews();
+    });
+
+    // ── LOGIN ──
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      const user = document.getElementById('adminUser').value.trim();
+      const pass = document.getElementById('adminPass').value;
+      if (user === ADMIN_USER && pass === ADMIN_PASS) {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('adminLayout').classList.add('visible');
+        renderReviews();
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+      }
+    });
+
+    // Allow Enter key on login
+    ['adminUser','adminPass'].forEach(id => {
+      document.getElementById(id).addEventListener('keydown', e => {
+        if (e.key === 'Enter') document.getElementById('loginBtn').click();
+      });
+    });
+
+    // ── LOGOUT ──
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      document.getElementById('adminLayout').classList.remove('visible');
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('adminUser').value = '';
+      document.getElementById('adminPass').value = '';
+    });
+  </script>
+</body>
+</html>

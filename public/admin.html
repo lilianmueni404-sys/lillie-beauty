@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin – Messages | Lillie Beauty</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --rose-deep: #4a1e1e; --rose-mid: #7a3535; --rose-warm: #c97070;
+      --rose-blush: #f0c8c8; --rose-pale: #fdf4f4; --cream: #fffaf8;
+      --ink: #2a1212; --ink-muted: #6b4040; --border: rgba(74,30,30,0.12);
+      --shadow-sm: 0 2px 8px rgba(74,30,30,0.08); --shadow-md: 0 6px 24px rgba(74,30,30,0.12);
+      --shadow-lg: 0 16px 48px rgba(74,30,30,0.15); --radius: 14px;
+      --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+      --green-wa: #25D366; --green-wa-dark: #1ebe5d;
+    }
+    html { font-size: 16px; }
+    body {
+      font-family: 'DM Sans', sans-serif; background: var(--cream);
+      color: var(--ink); min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 10% 0%, rgba(201,112,112,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 100%, rgba(240,200,200,0.12) 0%, transparent 60%);
+    }
+    .admin-nav { background: var(--rose-deep); padding: 0 2rem; box-shadow: 0 2px 12px rgba(74,30,30,0.25); position: sticky; top: 0; z-index: 100; }
+    .admin-nav-content { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 0.5rem; }
+    .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; color: var(--rose-blush); letter-spacing: 0.03em; margin-right: auto; padding: 1rem 0; }
+    .admin-nav a { color: rgba(255,255,255,0.7); text-decoration: none; padding: 0.55rem 1rem; border-radius: 8px; font-size: 0.875rem; font-weight: 500; transition: var(--transition); display: inline-block; }
+    .admin-nav a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+    .admin-nav a.active { color: var(--rose-deep); background: var(--rose-blush); font-weight: 600; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 2.5rem 2rem; }
+    #loginSection { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    .login-box { background: white; border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem 2rem; width: 100%; max-width: 380px; box-shadow: var(--shadow-lg); animation: fadeUp 0.4s ease both; }
+    .login-logo { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--rose-mid); text-align: center; margin-bottom: 0.25rem; }
+    .login-sub { text-align: center; color: var(--ink-muted); font-size: 0.85rem; margin-bottom: 1.75rem; }
+    .field-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.25rem; }
+    .field-group label { font-size: 0.8rem; font-weight: 500; color: var(--ink-muted); }
+    .field-group input { border: 1.5px solid var(--border); border-radius: 10px; padding: 0.7rem 1rem; font-family: inherit; font-size: 0.95rem; color: var(--ink); background: var(--rose-pale); transition: var(--transition); outline: none; }
+    .field-group input:focus { border-color: var(--rose-warm); background: white; box-shadow: 0 0 0 3px rgba(201,112,112,0.15); }
+    .btn-primary { width: 100%; padding: 0.75rem; background: var(--rose-mid); color: white; border: none; border-radius: 50px; font-family: inherit; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: var(--transition); }
+    .btn-primary:hover { background: var(--rose-deep); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .login-error { display: none; color: #c0392b; background: #fdecea; border: 1px solid #f5c6c6; border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 0.83rem; margin-bottom: 1rem; text-align: center; }
+    #dashboardSection { animation: fadeUp 0.35s ease both; }
+    .dash-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+    .dash-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--rose-deep); line-height: 1; }
+    .dash-title span { color: var(--rose-warm); }
+    .logout-btn { background: transparent; border: 1.5px solid var(--border); color: var(--ink-muted); padding: 0.45rem 1rem; border-radius: 50px; font-family: inherit; font-size: 0.82rem; cursor: pointer; transition: var(--transition); }
+    .logout-btn:hover { border-color: var(--rose-warm); color: var(--rose-mid); }
+    .messages-grid { display: flex; flex-direction: column; gap: 1rem; }
+    .message-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm); display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; transition: var(--transition); animation: fadeUp 0.3s ease both; }
+    .message-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .message-card.deleting { opacity: 0; transform: scale(0.96); transition: 0.3s ease; }
+    .card-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+    .card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--rose-deep); }
+    .card-badge { background: var(--rose-pale); color: var(--rose-mid); border: 1px solid var(--rose-blush); border-radius: 50px; padding: 0.2rem 0.65rem; font-size: 0.75rem; font-weight: 500; }
+    .card-email { font-size: 0.82rem; color: var(--ink-muted); }
+    .card-row { font-size: 0.875rem; color: var(--ink); margin-bottom: 0.35rem; }
+    .card-row strong { color: var(--ink-muted); font-weight: 500; margin-right: 0.3rem; }
+    .card-message { font-size: 0.9rem; color: var(--ink); background: var(--rose-pale); border-left: 3px solid var(--rose-blush); padding: 0.6rem 0.9rem; border-radius: 0 8px 8px 0; margin: 0.5rem 0; line-height: 1.6; }
+    .card-time { font-size: 0.75rem; color: var(--ink-muted); margin-top: 0.5rem; }
+
+    /* ── Action buttons column ── */
+    .card-actions { display: flex; flex-direction: column; gap: 0.5rem; align-items: stretch; min-width: 110px; }
+    .delete-btn { background: transparent; color: #c0392b; border: 1.5px solid rgba(192,57,43,0.25); padding: 0.45rem 0.9rem; border-radius: 8px; font-family: inherit; font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: var(--transition); white-space: nowrap; text-align: center; }
+    .delete-btn:hover { background: #fdecea; border-color: #c0392b; }
+    .delete-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .reply-btn { display: flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.45rem 0.9rem; border-radius: 8px; font-family: inherit; font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: var(--transition); white-space: nowrap; text-decoration: none; border: none; }
+    .btn-whatsapp { background: var(--green-wa); color: white; }
+    .btn-whatsapp:hover { background: var(--green-wa-dark); transform: translateY(-1px); box-shadow: 0 3px 10px rgba(37,211,102,0.35); }
+    .btn-email { background: transparent; color: var(--rose-mid); border: 1.5px solid var(--rose-blush); }
+    .btn-email:hover { background: var(--rose-pale); border-color: var(--rose-warm); }
+
+    /* WhatsApp icon (inline SVG via bg) */
+    .icon-wa { width: 14px; height: 14px; flex-shrink: 0; }
+    .icon-mail { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .state-box { text-align: center; padding: 4rem 2rem; color: var(--ink-muted); }
+    .state-icon { font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.4; }
+    .state-box p { font-size: 0.95rem; }
+    .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--rose-deep); color: white; padding: 0.75rem 1.25rem; border-radius: 10px; font-size: 0.875rem; font-weight: 500; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(8px); transition: 0.3s ease; pointer-events: none; z-index: 999; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { background: #c0392b; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+<nav class="admin-nav" id="adminNav" style="display:none;">
+  <div class="admin-nav-content">
+    <span class="nav-brand">Lillie Beauty</span>
+    <a href="admin.html" class="active">Messages</a>
+    <a href="admin-reviews.html">Reviews</a>
+  </div>
+</nav>
+
+<div id="loginSection">
+  <div class="login-box">
+    <div class="login-logo">Lillie Beauty</div>
+    <p class="login-sub">Admin Portal</p>
+    <div class="login-error" id="loginError">Incorrect admin key. Please try again.</div>
+    <div class="field-group">
+      <label for="adminKeyInput">Admin Key</label>
+      <input type="password" id="adminKeyInput" placeholder="Enter your admin key" autocomplete="current-password">
+    </div>
+    <button id="loginBtn" class="btn-primary">Sign In</button>
+  </div>
+</div>
+
+<div id="dashboardSection" style="display:none;">
+  <div class="container">
+    <div class="dash-header">
+      <h1 class="dash-title">Appointment <span>Requests</span></h1>
+      <button class="logout-btn" id="logoutBtn">Sign out</button>
+    </div>
+    <div class="messages-grid" id="messagesList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+
+  function showToast(msg, isError = false) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast' + (isError ? ' error' : '');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function isAuthenticated() { return sessionStorage.getItem('adminAuth') === 'true'; }
+  function setAuthenticated(val) {
+    if (val) sessionStorage.setItem('adminAuth', 'true');
+    else sessionStorage.removeItem('adminAuth');
+  }
+
+  function showLogin() {
+    document.getElementById('loginSection').style.display = 'flex';
+    document.getElementById('dashboardSection').style.display = 'none';
+    document.getElementById('adminNav').style.display = 'none';
+    setAuthenticated(false);
+    sessionStorage.removeItem('adminKey');
+  }
+
+  function showDashboard() {
+    document.getElementById('loginSection').style.display = 'none';
+    document.getElementById('dashboardSection').style.display = 'block';
+    document.getElementById('adminNav').style.display = 'block';
+    fetchMessages();
+  }
+
+  document.getElementById('adminKeyInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('loginBtn').click();
+  });
+
+  document.getElementById('loginBtn').addEventListener('click', () => {
+    const key = document.getElementById('adminKeyInput').value.trim();
+    const errEl = document.getElementById('loginError');
+    if (!key) { errEl.style.display = 'block'; return; }
+
+    fetch('/api/messages', { headers: { 'x-admin-key': key } })
+      .then(res => {
+        if (res.ok) {
+          errEl.style.display = 'none';
+          sessionStorage.setItem('adminKey', key);
+          setAuthenticated(true);
+          showDashboard();
+        } else {
+          errEl.style.display = 'block';
+          document.getElementById('adminKeyInput').value = '';
+          document.getElementById('adminKeyInput').focus();
+        }
+      })
+      .catch(() => {
+        errEl.style.display = 'block';
+      });
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', showLogin);
+
+  async function fetchMessages() {
+    const container = document.getElementById('messagesList');
+    const key = sessionStorage.getItem('adminKey');
+    container.innerHTML = '<div class="state-box"><div class="state-icon">✦</div><p>Loading messages…</p></div>';
+
+    try {
+      const res = await fetch('/api/messages', { headers: { 'x-admin-key': key } });
+      if (res.status === 401) { showLogin(); return; }
+      if (!res.ok) throw new Error();
+      const msgs = await res.json();
+      if (!Array.isArray(msgs) || msgs.length === 0) {
+        container.innerHTML = '<div class="state-box"><div class="state-icon">✉</div><p>No appointment requests yet.</p></div>';
+        return;
+      }
+      container.innerHTML = '';
+      msgs.reverse().forEach(m => container.appendChild(buildCard(m)));
+    } catch {
+      container.innerHTML = '<div class="state-box"><div class="state-icon">⚠</div><p>Could not load messages. Please refresh.</p></div>';
+    }
+  }
+
+  function buildWhatsAppUrl(m) {
+    // Strip non-digits from phone, add country code if missing
+    let phone = (m.phone || '').replace(/\D/g, '');
+    if (phone && !phone.startsWith('254') && phone.startsWith('0')) {
+      phone = '254' + phone.slice(1); // Kenya: 0712... → 254712...
+    }
+    const name = m.name || 'there';
+    const service = m.service || 'your appointment';
+    const date = m.date ? ` on ${m.date}` : '';
+    const text = `Hi ${name}, this is Lillie Beauty! 💅 Thank you for requesting ${service}${date}. `;
+    return phone
+      ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
+      : `https://wa.me/?text=${encodeURIComponent(text)}`;
+  }
+
+  function buildEmailUrl(m) {
+    const to = m.email || '';
+    const name = m.name || 'there';
+    const service = m.service || 'your appointment';
+    const date = m.date ? ` on ${m.date}` : '';
+    const subject = `Your Appointment Request – Lillie Beauty`;
+    const body = `Hi ${name},\n\nThank you for reaching out to Lillie Beauty! I received your request for ${service}${date}.\n\n`;
+    return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  function buildCard(m) {
+    const card = document.createElement('div');
+    card.className = 'message-card';
+    const timestamp = m.timestamp ? new Date(m.timestamp).toLocaleString() : 'Unknown time';
+
+    const waUrl = buildWhatsAppUrl(m);
+    const emailUrl = buildEmailUrl(m);
+
+    card.innerHTML = `
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-name">${escapeHtml(m.name)}</span>
+          ${m.service ? `<span class="card-badge">${escapeHtml(m.service)}</span>` : ''}
+          <span class="card-email">${escapeHtml(m.email)}</span>
+        </div>
+        ${m.phone ? `<div class="card-row"><strong>Phone:</strong> ${escapeHtml(m.phone)}</div>` : ''}
+        ${m.date ? `<div class="card-row"><strong>Requested date:</strong> ${escapeHtml(m.date)}</div>` : ''}
+        ${m.message ? `<div class="card-message">${escapeHtml(m.message)}</div>` : ''}
+        <div class="card-time">${escapeHtml(timestamp)}</div>
+      </div>
+      <div class="card-actions">
+        <a href="${waUrl}" target="_blank" rel="noopener" class="reply-btn btn-whatsapp">
+          <svg class="icon-wa" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
+          WhatsApp
+        </a>
+        <a href="${emailUrl}" class="reply-btn btn-email">
+          <svg class="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          Email
+        </a>
+        <button class="delete-btn">Delete</button>
+      </div>`;
+
+    card.querySelector('.delete-btn').addEventListener('click', () => deleteMsg(m.id, card));
+    return card;
+  }
+
+  async function deleteMsg(id, cardEl) {
+    if (!confirm('Delete this appointment request? This cannot be undone.')) return;
+    const btn = cardEl.querySelector('.delete-btn');
+    const key = sessionStorage.getItem('adminKey');
+    btn.disabled = true; btn.textContent = 'Deleting…';
+    try {
+      const res = await fetch(`/api/messages/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: { 'x-admin-key': key }
+      });
+      if (res.status === 401) { showLogin(); return; }
+      if (!res.ok) throw new Error();
+      cardEl.classList.add('deleting');
+      cardEl.addEventListener('transitionend', () => cardEl.remove(), { once: true });
+      showToast('Message deleted.');
+    } catch {
+      btn.disabled = false; btn.textContent = 'Delete';
+      showToast('Failed to delete. Please try again.', true);
+    }
+  }
+
+  if (isAuthenticated()) showDashboard();
+</script>
+</body>
+</html>

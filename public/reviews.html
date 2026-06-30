@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Reviews - Lillie Beauty</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Poppins',sans-serif; background:#fef9f9; color:#333; }
+    .container { max-width:1200px; margin:0 auto; padding:0 20px; }
+
+    /* ── NAVBAR ── */
+    .navbar { background:white; position:fixed; width:100%; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.05); }
+    .navbar .container { display:flex; justify-content:space-between; align-items:center; padding:1rem 20px; }
+    .logo h1 { font-family:'Playfair Display',serif; font-size:1.8rem; color:#5d2e2e; }
+    .logo-tag { font-size:0.75rem; display:block; color:#b57c7c; }
+    .nav-links { display:flex; list-style:none; gap:2rem; }
+    .nav-links a { text-decoration:none; color:#5d2e2e; font-weight:500; padding:0.5rem 0; transition:color 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color:#e8a0a0; }
+    .hamburger { display:none; flex-direction:column; cursor:pointer; z-index:1100; }
+    .hamburger span { width:25px; height:3px; background:#5d2e2e; margin:3px 0; }
+
+    /* ── PAGE HEADER ── */
+    .page-header { background:linear-gradient(135deg,#f8e8e8,#fef5f5); padding:8rem 0 3rem; text-align:center; }
+    .page-header h1 { font-size:3rem; font-family:'Playfair Display',serif; color:#5d2e2e; margin-bottom:0.5rem; }
+    .page-header p { color:#888; }
+
+    /* ── REVIEWS ── */
+    .reviews-section { padding:3rem 0; }
+    .reviews-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:2rem; margin-bottom:3rem; }
+    .review-card { background:white; border-radius:20px; padding:1.5rem; box-shadow:0 4px 12px rgba(0,0,0,0.08); transition:transform 0.3s; }
+    .review-card:hover { transform:translateY(-4px); }
+    .review-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.5rem; }
+    .review-name { font-weight:700; color:#5d2e2e; font-size:1rem; }
+    .review-date { font-size:0.75rem; color:#bbb; }
+    .review-service { font-size:0.8rem; color:#b57c7c; margin-bottom:0.5rem; }
+    .stars { color:#ffc107; font-size:1.1rem; margin-bottom:0.75rem; }
+    .review-comment { color:#555; font-style:italic; font-size:0.95rem; line-height:1.6; }
+    .no-reviews { text-align:center; grid-column:1/-1; color:#aaa; padding:3rem 0; font-size:1rem; }
+
+    /* ── FORM ── */
+    .form-section { background:white; border-radius:20px; padding:2rem; margin-bottom:3rem; box-shadow:0 4px 12px rgba(0,0,0,0.06); }
+    .form-section h2 { font-family:'Playfair Display',serif; color:#5d2e2e; margin-bottom:1.5rem; font-size:1.8rem; }
+    .form-group { margin-bottom:1.2rem; }
+    .form-group label { display:block; margin-bottom:0.4rem; font-weight:500; color:#5d2e2e; font-size:0.9rem; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea { width:100%; padding:12px; border:1px solid #e8d5d5; border-radius:10px; font-family:'Poppins',sans-serif; font-size:0.9rem; outline:none; transition:border 0.3s; }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color:#e8a0a0; }
+    .rating-select { display:flex; gap:0.5rem; font-size:1.8rem; cursor:pointer; margin-top:0.3rem; }
+    .rating-select i { color:#ddd; transition:color 0.2s; }
+    .rating-select i.active { color:#ffc107; }
+    .btn { display:inline-block; padding:12px 28px; border-radius:50px; background:#e8a0a0; color:white; border:none; cursor:pointer; font-weight:600; font-size:1rem; font-family:'Poppins',sans-serif; transition:all 0.3s; }
+    .btn:hover { background:#d48a8a; transform:translateY(-2px); }
+    .form-message { margin-top:1rem; padding:0.75rem 1rem; border-radius:8px; font-size:0.9rem; display:none; }
+    .form-message.success { background:#d4edda; color:#155724; display:block; }
+    .form-message.error { background:#f8d7da; color:#721c24; display:block; }
+
+    /* ── FOOTER ── */
+    .footer { background:#2d1a1a; color:#d4b5b5; padding:3rem 0 1rem; }
+    .footer-content { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2rem; margin-bottom:2rem; }
+    .footer-section h3, .footer-section h4 { color:white; margin-bottom:1rem; }
+    .footer-section ul { list-style:none; }
+    .footer-section ul li { margin-bottom:0.4rem; }
+    .footer-section a { color:#d4b5b5; text-decoration:none; }
+    .footer-section p { margin-bottom:0.5rem; }
+    .social-links { display:flex; gap:1rem; margin-top:1rem; }
+    .social-links a { background:rgba(255,255,255,0.1); width:35px; height:35px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:#d4b5b5; text-decoration:none; }
+    .social-links a:hover { background:#e8a0a0; color:white; }
+    .footer-bottom { text-align:center; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.1); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:768px) {
+      .nav-links { position:fixed; top:70px; left:-100%; width:100%; height:calc(100vh - 70px); background:white; flex-direction:column; align-items:center; justify-content:center; transition:left 0.3s ease; gap:0; padding:2rem 0; }
+      .nav-links li { width:100%; text-align:center; }
+      .nav-links a { display:block; padding:1rem 2rem; font-size:1.1rem; border-bottom:1px solid #fef0f0; }
+      .nav-links.active { left:0; }
+      .hamburger { display:flex; }
+      .page-header h1 { font-size:2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+     <a href="index.html" class="logo" style="text-decoration:none;">
+  <h1>Lillie Beauty</h1>
+  <span class="logo-tag">Nail & Makeup Studio - Nyali, Mombasa</span>
+</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="reviews.html" class="active">Reviews</a></li>
+        <li><a href="contact.html">Book Now</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Client Reviews</h1>
+      <p>Real experiences from our lovely clients in Nyali, Mombasa</p>
+    </div>
+  </section>
+
+  <!-- REVIEWS + FORM -->
+  <div class="reviews-section">
+    <div class="container">
+
+      <!-- EXISTING REVIEWS -->
+      <div id="reviewsContainer" class="reviews-grid">
+        <div class="no-reviews">Loading reviews...</div>
+      </div>
+
+      <!-- SUBMIT FORM -->
+      <div class="form-section">
+        <h2><i class=></i> Share Your Experience</h2>
+        <div class="form-group">
+          <label for="reviewName">Your Name</label>
+          <input type="text" id="reviewName" placeholder="" maxlength="60">
+        </div>
+        <div class="form-group">
+          <label for="reviewService">Service You Tried</label>
+          <select id="reviewService">
+            <option value="">Select a service...</option>
+            <option>Almond Shape Nails</option>
+            <option>Square Shape Nails</option>
+            <option>Coffin / Ballerina Nails</option>
+            <option>Stiletto Nails</option>
+            <option>Oval Shape Nails</option>
+            <option>Bridal Makeup</option>
+            <option>Event Makeup</option>
+            <option>Gold Foil Nail Art</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Rating</label>
+          <div class="rating-select" id="starSelector">
+            <i class="far fa-star" data-value="1"></i>
+            <i class="far fa-star" data-value="2"></i>
+            <i class="far fa-star" data-value="3"></i>
+            <i class="far fa-star" data-value="4"></i>
+            <i class="far fa-star" data-value="5"></i>
+          </div>
+          <input type="hidden" id="reviewRating">
+        </div>
+        <div class="form-group">
+          <label for="reviewComment">Your Review</label>
+          <textarea id="reviewComment" rows="4" placeholder=></textarea>
+        </div>
+        <button class="btn" id="submitBtn">Submit Review</button>
+        <div id="reviewFormMessage" class="form-message"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Lillie Beauty</h3>
+          <p>Creating beauty experiences that inspire confidence.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Nyali, Mombasa</p>
+          <p><i class="fas fa-phone"></i> 0712 415 814</p>
+          <p><i class="fas fa-envelope"></i> lilianmueni404@gmail.com</p>
+        </div>
+        <div class="footer-section">
+          <h4>Hours</h4>
+          <p>Mon–Fri: 9am – 8pm</p>
+          <p>Sat: 10am – 6pm</p>
+          <p>Sun: Closed</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Lillie Beauty. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── NAV ──
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+    document.querySelectorAll('.nav-links a').forEach(l => l.addEventListener('click', () => navLinks.classList.remove('active')));
+
+    // ── STAR RATING ──
+    const stars = document.querySelectorAll('#starSelector i');
+    const ratingInput = document.getElementById('reviewRating');
+    stars.forEach(star => {
+      star.addEventListener('mouseover', function () {
+        const val = parseInt(this.dataset.value);
+        stars.forEach((s, i) => s.className = i < val ? 'fas fa-star' : 'far fa-star');
+      });
+      star.addEventListener('mouseout', function () {
+        const selected = parseInt(ratingInput.value) || 0;
+        stars.forEach((s, i) => s.className = i < selected ? 'fas fa-star active' : 'far fa-star');
+      });
+      star.addEventListener('click', function () {
+        const val = parseInt(this.dataset.value);
+        ratingInput.value = val;
+        stars.forEach((s, i) => {
+          s.className = i < val ? 'fas fa-star active' : 'far fa-star';
+        });
+      });
+    });
+
+    // ── ESCAPE HTML ──
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+  
+
+    // ── LOAD REVIEWS ──
+    function loadReviews() {
+      const container = document.getElementById('reviewsContainer');
+      const stored = JSON.parse(localStorage.getItem('lillieReviews') || '[]');
+      const all = [...defaultReviews, ...stored].reverse();
+
+      if (all.length === 0) {
+        container.innerHTML = '<div class="no-reviews">No reviews yet. Be the first!</div>';
+        return;
+      }
+
+      container.innerHTML = all.map(r => `
+        <div class="review-card">
+          <div class="review-header">
+            <span class="review-name">${escapeHtml(r.name)}</span>
+            <span class="review-date">${escapeHtml(r.date || '')}</span>
+          </div>
+          <div class="review-service">${escapeHtml(r.service || 'General Service')}</div>
+          <div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+          <div class="review-comment">"${escapeHtml(r.comment)}"</div>
+        </div>
+      `).join('');
+    }
+
+    // ── SUBMIT REVIEW ──
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      const name    = document.getElementById('reviewName').value.trim();
+      const service = document.getElementById('reviewService').value;
+      const rating  = parseInt(document.getElementById('reviewRating').value);
+      const comment = document.getElementById('reviewComment').value.trim();
+      const msgEl   = document.getElementById('reviewFormMessage');
+
+      if (!name || !rating || !comment) {
+        msgEl.textContent = 'Please fill in your name, select a rating, and write a review.';
+        msgEl.className = 'form-message error';
+        setTimeout(() => msgEl.className = 'form-message', 4000);
+        return;
+      }
+
+      const now = new Date();
+      const date = now.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+
+      const newReview = { name, service, rating, comment, date };
+      const stored = JSON.parse(localStorage.getItem('lillieReviews') || '[]');
+      stored.push(newReview);
+      localStorage.setItem('lillieReviews', JSON.stringify(stored));
+
+      // Reset form
+      document.getElementById('reviewName').value = '';
+      document.getElementById('reviewService').value = '';
+      document.getElementById('reviewRating').value = '';
+      document.getElementById('reviewComment').value = '';
+      stars.forEach(s => s.className = 'far fa-star');
+
+      msgEl.textContent = 'Thank you! Your review has been posted.';
+      msgEl.className = 'form-message success';
+      setTimeout(() => msgEl.className = 'form-message', 5000);
+
+      loadReviews();
+    });
+
+    loadReviews();
+  </script>
+</body>
+</html>
