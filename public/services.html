@@ -41,6 +41,18 @@
     .shape-card:hover, .artistry-card:hover { transform:translateY(-5px); }
     .shape-card h3, .artistry-card h3 { color:#5d2e2e; margin-bottom:0.5rem; font-size:1.2rem; }
     .artistry-card i { font-size:2rem; color:#e8a0a0; margin-bottom:0.75rem; display:block; }
+    .artistry-card { overflow:hidden; padding:0 0 1.5rem; }
+    .artistry-card h3, .artistry-card p, .artistry-card .price { margin-left:1.5rem; margin-right:1.5rem; }
+    .artistry-card h3 { margin-top:1rem; }
+    .service-image-button { display:block; width:100%; padding:0; border:0; background:#f8f2f2; cursor:zoom-in; }
+    .service-image-button:focus-visible, .image-viewer-close:focus-visible { outline:3px solid #b57c7c; outline-offset:3px; }
+    .shape-image-button { margin-bottom:1rem; border-radius:10px; overflow:hidden; }
+    .artistry-image { width:100%; height:220px; object-fit:contain; display:block; }
+    .image-viewer { width:min(92vw, 1000px); max-width:none; max-height:92vh; margin:auto; padding:1rem; border:0; border-radius:15px; background:#fff; box-shadow:0 12px 40px rgba(0,0,0,0.3); }
+    .image-viewer::backdrop { background:rgba(25,15,15,0.82); }
+    .image-viewer-close { display:block; margin:0 0 0.5rem auto; padding:0.35rem 0.75rem; border:0; border-radius:20px; background:#e8a0a0; color:white; font:inherit; cursor:pointer; }
+    .image-viewer img { display:block; width:100%; max-height:calc(92vh - 5.5rem); object-fit:contain; }
+    .image-viewer-caption { margin-top:0.75rem; color:#5d2e2e; text-align:center; font-weight:500; }
     .artistry-card p, .shape-card p { color:#666; font-size:0.9rem; }
     .vibe { display:inline-block; background:#e8a0a0; color:white; padding:0.25rem 0.75rem; border-radius:20px; font-size:0.75rem; margin-bottom:0.75rem; }
     .price { font-weight:700; color:#e8a0a0; font-size:1.1rem; display:block; margin-top:0.75rem; }
@@ -120,35 +132,45 @@
         
         <div class="shape-grid">
           <div class="shape-card">
-            <img src="images/download (11).jpg" alt="Almond" style="width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:1rem;">
+            <button class="service-image-button shape-image-button" type="button" aria-label="View Almond nail shape image full size">
+              <img src="images/download (11).jpg" alt="Almond" style="width:100%; height:180px; object-fit:contain; border-radius:10px; display:block;">
+            </button>
             <span class=> </span>
             <h3>Almond</h3>
             <p>Makes fingers look longer; perfect for everyday wear.</p>
             <span class="price">From KSh 3,500</span>
           </div>
           <div class="shape-card">
-              <img src="images/30 Almond Nails Trends Taking Over 2025.jpg" alt="Square" style="width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:1rem;">
+            <button class="service-image-button shape-image-button" type="button" aria-label="View Square nail shape image full size">
+              <img src="images/30 Almond Nails Trends Taking Over 2025.jpg" alt="Square" style="width:100%; height:180px; object-fit:contain; border-radius:10px; display:block;">
+            </button>
            <span class=></span>
             <h3>Square</h3>
             <p>Strong & durable support; best for short to medium lengths.</p>
             <span class="price">From KSh 2,000</span>
           </div>
           <div class="shape-card">
-            <img src="images/download (9).jpg" alt="Coffin" style="width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:1rem;">
+            <button class="service-image-button shape-image-button" type="button" aria-label="View Coffin nail shape image full size">
+              <img src="images/download (9).jpg" alt="Coffin" style="width:100%; height:180px; object-fit:contain; border-radius:10px; display:block;">
+            </button>
             <span class=> </span>
             <h3>Coffin / Ballerina</h3>
             <p>Bold, modern look; great for long nails.</p>
-            <span class="price">From KSh 1,500</span>
+            <span class="price">From KSh 600</span>
           </div>
           <div class="shape-card">
-            <img src="images/112 Insanely Good Nail Art Ideas To Try At Your Next Appointment.jpg" alt="Oval" style="width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:1rem;">
+            <button class="service-image-button shape-image-button" type="button" aria-label="View Oval nail shape image full size">
+              <img src="images/112 Insanely Good Nail Art Ideas To Try At Your Next Appointment.jpg" alt="Oval" style="width:100%; height:180px; object-fit:contain; border-radius:10px; display:block;">
+            </button>
             <span class=> </span>
             <h3>Oval</h3>
             <p>Low maintenance; flattering for all finger types.</p>
             <span class="price">From KSh 2,800</span>
           </div>
           <div class="shape-card">
-            <img src="images/30 Almond Nails Trends Taking Over 2025.jpg" alt="Stiletto" style="width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:1rem;">
+            <button class="service-image-button shape-image-button" type="button" aria-label="View Stiletto nail shape image full size">
+              <img src="images/30 Almond Nails Trends Taking Over 2025.jpg" alt="Stiletto" style="width:100%; height:180px; object-fit:contain; border-radius:10px; display:block;">
+            </button>
             <span class=> </span>
             <h3>Stiletto</h3>
             <p>Makes a major statement; best for long nails.</p>
@@ -163,40 +185,105 @@
         <p>Add a finishing touch that reflects your personal style.</p>
         <div class="artistry-grid">
           <div class="artistry-card">
-            <i class=></i>
+            <button class="service-image-button" type="button" aria-label="View Editorial Minimalist image full size">
+              <img class="artistry-image" src="images/Editorial%20Minimalist.jpg" alt="Editorial Minimalist nail artistry">
+            </button>
             <h3>Editorial Minimalist</h3>
             <p>Clean lines and understated elegance.</p>
-            <span class="price">KSh 1,500</span>
+            <span class="price">KSh 600</span>
           </div>
           <div class="artistry-card">
-            <i class=></i>
+            <button class="service-image-button" type="button" aria-label="View Custom Bridal Art image full size">
+              <img class="artistry-image" src="images/Custom%20Bridal%20Art.jpg" alt="Custom Bridal Art nail design">
+            </button>
             <h3>Custom Bridal Art</h3>
             <p>Soft, romantic tones designed for your special day.</p>
             <span class="price">From KSh 3,000</span>
           </div>
           <div class="artistry-card">
-            <i class=></i>
+            <button class="service-image-button" type="button" aria-label="View High-Fashion Abstract image full size">
+              <img class="artistry-image" src="images/High-Fashion%20Abstract.jpg" alt="High-Fashion Abstract nail artistry">
+            </button>
             <h3>High-Fashion Abstract</h3>
             <p>Bold, modern patterns for a unique edge.</p>
             <span class="price">From KSh 2,500</span>
           </div>
           <div class="artistry-card">
-            <i class=></i>
+            <button class="service-image-button" type="button" aria-label="View Classic Deep Plum Polish image full size">
+              <img class="artistry-image" src="images/Classic%20Deep%20Plum%20Polish.jpg" alt="Classic Deep Plum Polish manicure">
+            </button>
             <h3>Classic Deep Plum Polish</h3>
             <p>Rich, dramatic color using our signature brand shade.</p>
             <span class="price"> KSh 1800</span>
           </div>
           <div class="artistry-card">
-            <i class=></i>
+            <button class="service-image-button" type="button" aria-label="View Detailed Artistry Mix image full size">
+              <img class="artistry-image" src="images/Detailed%20Artistry%20Mix.jpg" alt="Detailed Artistry Mix nail design">
+            </button>
             <h3>Detailed Artistry Mix</h3>
             <p>Intricate, multi-textured luxury designs.</p>
             <span class="price">From KSh 2500</span>
           </div>
           <div class="artistry-card">
-            <i class=></i>
+            <button class="service-image-button" type="button" aria-label="View Full Gold Foil Stiletto image full size">
+              <img class="artistry-image" src="images/Full%20Gold%20Foil%20Stiletto.jpg" alt="Full Gold Foil Stiletto nail set">
+            </button>
             <h3>Full Gold Foil Stiletto</h3>
             <p>The ultimate statement set featuring high-shine gold accents.</p>
             <span class="price">From KSh 2500</span>
+          </div>
+        </div>
+        <dialog class="image-viewer" id="imageViewer" aria-labelledby="imageViewerCaption">
+          <button class="image-viewer-close" id="imageViewerClose" type="button" aria-label="Close image">Close</button>
+          <img id="imageViewerImage" alt="">
+          <p class="image-viewer-caption" id="imageViewerCaption"></p>
+        </dialog>
+      </div>
+
+      <!-- PEDICURE -->
+      <div class="service-category">
+        <h2>Pedicure Styles</h2>
+        <p>Pamper your feet with a polished, long-lasting finish.</p>
+        <div class="artistry-grid">
+          <div class="artistry-card">
+            <button class="service-image-button" type="button" aria-label="View Classic French Pedicure image full size">
+              <img class="artistry-image" src="images/30%20Gorgeous%20French%20Tip%20Nails%20Ideas%20You%E2%80%99ll%20Truly%20Love.jpg" alt="Classic French Pedicure with white-tipped toenails">
+            </button>
+            <h3>Classic French Pedicure</h3>
+            <p>Soft nude base with crisp white tips. Timeless and clean.</p>
+            <span class="price">From KSh 1,500</span> <!-- EDIT PRICE -->
+          </div>
+          <div class="artistry-card">
+            <button class="service-image-button" type="button" aria-label="View Lilac Glitter French Pedicure image full size">
+              <img class="artistry-image" src="images/Summer%20Nails%202025.jpg" alt="Lilac and white embellished nail art inspiration">
+            </button>
+            <h3>Lilac Glitter French</h3>
+            <p>Pastel lilac with white tips and a sparkly glitter accent toe.</p>
+            <span class="price">From KSh 1,800</span> <!-- EDIT PRICE -->
+          </div>
+          <div class="artistry-card">
+            <button class="service-image-button" type="button" aria-label="View Pink Ombre Pedicure image full size">
+              <img class="artistry-image" src="images/31%20Vacation%20Toe%20Nail%20Colors%20Ideas%202025%20%E2%80%93%20Bright%2C%20Neon%2C%20Ombre%20%26%20Natural%20Pedicure%20Trends.jpg" alt="Pink Ombre Pedicure">
+            </button>
+            <h3>Pink Ombre</h3>
+            <p>A soft pink-to-white fade for a fresh, feminine look.</p>
+            <span class="price">From KSh 1,800</span> <!-- EDIT PRICE -->
+          </div>
+          <div class="artistry-card">
+            <button class="service-image-button" type="button" aria-label="View White Line Art Pedicure image full size">
+              <img class="artistry-image" src="images/Beauty%20-%20This%20is%20clean%20_%20Facebook.jpg" alt="White Line Art Pedicure">
+            </button>
+            <h3>White Line Art</h3>
+            <p>Bright white toes with minimalist line-art on the big toe.</p>
+            <span class="price">From KSh 2,000</span> <!-- EDIT PRICE -->
+          </div>
+          <div class="artistry-card">
+            <button class="service-image-button" type="button" aria-label="View Gold Chrome French Mani-Pedi image full size">
+              <img class="artistry-image" src="images/48pcs%20Fake%20Nails%20And%20Toenails%202-In-1%20French%20Square%20Acrylic%20Disposable%20Manicure%20Set%2C%20Including%202%20Gel%20Polishes%20And%201%20Nail%20File%2C%20Fashionable%20Minimalist%20Faux%20Nails%2C%20Suitable%20For%20Women%20And%20Girls%20Daily%20Wear.jpg" alt="Gold Chrome French Mani-Pedi">
+            </button>
+            <h3>Gold Chrome French Mani-Pedi</h3>
+            <p>Matching hands and toes with luxe gold chrome tips.</p>
+            <span class="price">From KSh 3,500</span> <!-- EDIT PRICE -->
           </div>
         </div>
       </div>
@@ -246,6 +333,23 @@
     const navLinks = document.getElementById('navLinks');
     hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
     document.querySelectorAll('.nav-links a').forEach(l => l.addEventListener('click', () => navLinks.classList.remove('active')));
+
+    const imageViewer = document.getElementById('imageViewer');
+    const imageViewerImage = document.getElementById('imageViewerImage');
+    const imageViewerCaption = document.getElementById('imageViewerCaption');
+    document.querySelectorAll('.service-image-button').forEach(button => {
+      button.addEventListener('click', () => {
+        const image = button.querySelector('img');
+        imageViewerImage.src = image.src;
+        imageViewerImage.alt = image.alt;
+        imageViewerCaption.textContent = image.alt;
+        imageViewer.showModal();
+      });
+    });
+    document.getElementById('imageViewerClose').addEventListener('click', () => imageViewer.close());
+    imageViewer.addEventListener('click', event => {
+      if (event.target === imageViewer) imageViewer.close();
+    });
   </script>
 
 </body>
