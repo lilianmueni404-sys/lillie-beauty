@@ -8,7 +8,11 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <style>
     * { margin:0; padding:0; box-sizing:border-box; }
-    body { font-family:'Poppins',sans-serif; background:#fef9f9; color:#333; }
+    body {
+      font-family:'Poppins',sans-serif;
+      color:#333;
+      background:#fff;
+    }
     .container { max-width:1200px; margin:0 auto; padding:0 20px; }
 
     /* ── NAVBAR ── */
@@ -28,12 +32,21 @@
     .hamburger span { width:25px; height:3px; background:#5d2e2e; margin:3px 0; }
 
     /* ── PAGE HEADER ── */
-    .page-header { background:linear-gradient(135deg,#f8e8e8,#fef5f5); padding:8rem 0 3rem; text-align:center; }
-    .page-header h1 { font-size:3rem; font-family:'Playfair Display',serif; color:#5d2e2e; margin-bottom:0.5rem; }
-    .page-header p { color:#888; font-size:1rem; }
+    .page-header {
+      background:
+        linear-gradient(rgba(45,26,26,0.55), rgba(93,46,46,0.45)),
+        url('images/service%20banner%20image.jpg') center 42% / cover no-repeat;
+      min-height:320px;
+      display:flex;
+      align-items:center;
+      padding:8rem 0 3rem;
+      text-align:center;
+    }
+    .page-header h1 { font-size:3rem; font-family:'Playfair Display',serif; color:#fff; font-weight:700; margin-bottom:0.5rem; text-shadow:0 3px 16px rgba(0,0,0,0.9), 0 1px 3px rgba(0,0,0,0.95); }
+    .page-header p { color:#fff9d9; font-size:1.05rem; font-weight:600; text-shadow:0 3px 14px rgba(0,0,0,0.95), 0 1px 3px rgba(0,0,0,1); }
 
     /* ── SERVICE SECTIONS ── */
-    .services-content { padding:4rem 0; }
+    .services-content { padding:4rem 0; background:#fff; }
     .service-category { margin-bottom:4rem; }
     .service-category h2 { font-size:2rem; color:#5d2e2e; margin-bottom:0.5rem; border-left:4px solid #e8a0a0; padding-left:1rem; font-family:'Playfair Display',serif; }
     .service-category > p { color:#888; margin-bottom:2rem; padding-left:1.3rem; }

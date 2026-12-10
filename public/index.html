@@ -39,7 +39,7 @@
 
     /* ── HERO ── */
     .hero {
-      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('images/skincare.jpg');
+      background: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)), url('images/skincare.jpg');
       background-size: cover;
       background-position: center 30%;
       height: 90vh;
@@ -62,6 +62,7 @@
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
     .feature-card { text-align: center; padding: 2rem; transition: transform 0.3s; }
     .feature-card i { font-size: 3rem; color: #e8a0a0; margin-bottom: 1rem; }
+    .feature-card-img { width: 96px; height: 96px; object-fit: cover; object-position: center; border-radius: 50%; border: 3px solid #f4d4d4; margin: 0 auto 1rem; box-shadow: 0 6px 16px rgba(93,46,46,0.12); }
     .feature-card h4 { font-size: 1.3rem; margin-bottom: 0.5rem; color: #5d2e2e; }
     .feature-card:hover { transform: translateY(-5px); }
 
@@ -119,6 +120,7 @@
       .nav-links a { display: block; padding: 1rem 2rem; font-size: 1.1rem; border-bottom: 1px solid #fef0f0; }
       .nav-links.active { left: 0; }
       .hamburger { display: flex; }
+      .hero { height: 70vh; background-position: center 35%; }
       .hero-content h2 { font-size: 2rem; }
       .section-title h3 { font-size: 1.8rem; }
     }
@@ -167,10 +169,10 @@
         <p>Experience the finest beauty treatments in a relaxing coastal atmosphere</p>
       </div>
       <div class="features-grid">
-        <div class="feature-card"><i class="fas fa-spa"></i><h4>Premium Products</h4><p>We use only high-quality, cruelty-free products for all treatments.</p></div>
-        <div class="feature-card"><i class="fas fa-hand-sparkles"></i><h4>Expert Artists</h4><p>Certified professionals with years of experience in the beauty industry.</p></div>
-        <div class="feature-card"><i class="fas fa-calendar-check"></i><h4>Flexible Booking</h4><p>Easy online scheduling and personalized appointment options.</p></div>
-        <div class="feature-card"><i class="fas fa-heart"></i><h4>Luxury Experience</h4><p>Relax in our elegant studio designed for your comfort.</p></div>
+        <div class="feature-card"><img src="images/Premium%20Products.jpg" alt="Premium beauty products" class="feature-card-img"><h4>Premium Products</h4><p>We use only high-quality, cruelty-free products for all treatments.</p></div>
+        <div class="feature-card"><img src="images/Expert%20Artists.jpg" alt="Expert nail and makeup artists" class="feature-card-img"><h4>Expert Artists</h4><p>Certified professionals with years of experience in the beauty industry.</p></div>
+        <div class="feature-card"><img src="images/Flexible%20Booking.jpg" alt="Flexible beauty appointment booking" class="feature-card-img"><h4>Flexible Booking</h4><p>Easy online scheduling and personalized appointment options.</p></div>
+        <div class="feature-card"><img src="images/Luxury%20Experience.jpg" alt="Luxury beauty experience" class="feature-card-img"><h4>Luxury Experience</h4><p>Relax in our elegant studio designed for your comfort.</p></div>
       </div>
     </div>
   </section>
